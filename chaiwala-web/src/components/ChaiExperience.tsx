@@ -106,21 +106,21 @@ const DotGrid = ({
 // ============================================================================
 // 4. CAROUSEL COMPONENT (Dependency-Free, Chai-Themed)
 // ============================================================================
-const THEMES: Record<string, any>2C1A12, 0.1)`,
-    '--carousel-frame-highlight': `rgba(255, 255, 255, 0.8)`,
-    '--carousel-frame-shadow': `0 22px 44px -20px rgba(44, 26, 18, 0.1)`,
-    '--carousel-tile': `linear-gradient(180deg, rgba(44, 26, 18, 0.92) 0%, rgba(44, 26, 18, 0.96) 100%)`,
-    '--carousel-tile-edge': `rgba(212, 168, 83, 0.2)`,
-    '--carousel-tile-highlight': `rgba(255, 255, 255, 0.1)`,
-    '--carousel-tile-shadow': `0 12px 24px -8px rgba(44, 26, 18, 0.3)`,
-    '--carousel-ink': `#FBF6EE`,
-    '--carousel-muted': `rgba(251, 246, 238, 0.7)`,
-    '--carousel-faint': `rgba(251, 246, 238, 0.2)`,
-    '--carousel-soft': `rgba(251, 246, 238, 0.4)`,
-    '--carousel-badge': `rgba(212, 168, 83, 0.2)`,
-    '--carousel-hover': `brightness(1.05)`,
-    '--carousel-press': `brightness(0.95)`
-  }
+const THEMES: Record<string, any> = {
+  '--carousel-frame': `rgba(44, 26, 18, 0.1)`,
+  '--carousel-frame-highlight': `rgba(255, 255, 255, 0.8)`,
+  '--carousel-frame-shadow': `0 22px 44px -20px rgba(44, 26, 18, 0.1)`,
+  '--carousel-tile': `linear-gradient(180deg, rgba(44, 26, 18, 0.92) 0%, rgba(44, 26, 18, 0.96) 100%)`,
+  '--carousel-tile-edge': `rgba(212, 168, 83, 0.2)`,
+  '--carousel-tile-highlight': `rgba(255, 255, 255, 0.1)`,
+  '--carousel-tile-shadow': `0 12px 24px -8px rgba(44, 26, 18, 0.3)`,
+  '--carousel-ink': `#FBF6EE`,
+  '--carousel-muted': `rgba(251, 246, 238, 0.7)`,
+  '--carousel-faint': `rgba(251, 246, 238, 0.2)`,
+  '--carousel-soft': `rgba(251, 246, 238, 0.4)`,
+  '--carousel-badge': `rgba(212, 168, 83, 0.2)`,
+  '--carousel-hover': `brightness(1.05)`,
+  '--carousel-press': `brightness(0.95)`
 };
 
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
