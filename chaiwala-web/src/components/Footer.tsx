@@ -31,6 +31,7 @@ const IconClock = ({ className }: { className?: string }) => (
   </svg>
 );
 
+
 const IconPhone = ({ className }: { className?: string }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -39,9 +40,10 @@ const IconPhone = ({ className }: { className?: string }) => (
     className={className}
     aria-hidden="true"
   >
-    <path d="M6.6 2h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 1.8L9.8 10a15.4 15.4 0 0 0 4.2 4.2l1.5-1.7a2 2 0 0 1 1.9-.6l3 1a2 2 0 0 1 1.4 1.9v3a2.2 2.2 0 0 1-2.3 2.2A18.5 18.5 0 0 1 4 16.3 18.5 18.5 0 0 1 2 4.3 2.2 2.2 0 0 1 4.2 2h2.4Zm.1 2H4.2a.2.2 0 0 0-.2.2 16.5 16.5 0 0 0 15.5 15.8.2.2 0 0 0 .3-.2v-3l-3-1-1.8 2a1 1 0 0 1-1.2.2 17.4 17.4 0 0 1-5.8-5.8 1 1 0 0 1 .2-1.2l2-1.8-.5-3.2H6.7Z" />
+    <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.32.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1C10.61 21 3 13.39 3 4c0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z" />
   </svg>
 );
+
 
 const IconMail = ({ className }: { className?: string }) => (
   <svg
