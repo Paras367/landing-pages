@@ -145,16 +145,34 @@ const pose = (index: number, position: number, s: any) => {
   const offset = s.loop ? nearest(index - position, s.count) : index - position;
   const distance = Math.abs(offset);
   const near = Math.min(distance, 1);
-  const result: any = { transform: 'none', opacity: 1, visible: true, layer: 10 - Math.min(9, Math.round(distance * 2)), shade: 0, focus: 1 };
+
+  const result: any = {
+    transform: 'none',
+    opacity: 1,
+    visible: true,
+    layer: 10 - Math.min(9, Math.round(distance * 2)),
+    shade: 0,
+    focus: 1,
+  };
+
   if (s.mode === 'fade') {
     const half = Math.min(1, near * 2);
+
     result.visible = distance < 1;
     result.opacity = 1 - near * near * (3 - 2 * near);
     result.transform = `scale(${1 - 0.04 * near})`;
     result.focus = 1 - half * half * (3 - 2 * half);
+
     return result;
-.25, 0.8, 0.2, 1)' });
-  }, [active, count, loop]);
+  }
+
+  // Default positioning for other carousel modes
+  result.transform = `translateX(${offset * 100}%)`;
+  result.opacity = distance > 3 ? 0 : 1;
+  result.visible = distance <= 3;
+
+  return result;
+};
 
   const controls = count > 1 && (indicator !== 'none' || arrows);
   const atStart = !settings.loop && active === 0;
