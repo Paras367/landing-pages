@@ -207,7 +207,9 @@ function ChaiCard({
           <span className="bg-[#FBF6EE]/95 backdrop-blur-sm px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-[#2C1A12] font-bold border border-[#2C1A12]/10 shadow-sm">
             {chai.serving}
           </span>
-          {typeof chai.isBestseller === "boolean" && chai.isBestseller && (
+          {"isBestseller" in chai &&
+  typeof chai.isBestseller === "boolean" &&
+  chai.isBestseller && (
   <span className="bg-[#D4A853] text-[#2C1A12] px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] font-bold flex items-center gap-1 shadow-sm">
     <Star className="w-3 h-3 fill-current" />
     Popular
