@@ -3,22 +3,109 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-// --- Inline SVG Icons (Zero Dependencies) ---
+// --- Inline SVG Icons---
 const IconMug = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
-    <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
-    <line x1="6" x2="6" y1="2" y2="4" />
-    <line x1="10" x2="10" y1="2" y2="4" />
-    <line x1="14" x2="14" y1="2" y2="4" />
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 48 48"
+    fill="none"
+    className={className}
+  >
+    <defs>
+      <linearGradient id="mug-gradient" x1="8" y1="8" x2="38" y2="42">
+        <stop offset="0%" stopColor="currentColor" stopOpacity=".16" />
+        <stop offset="100%" stopColor="currentColor" stopOpacity=".02" />
+      </linearGradient>
+    </defs>
+
+    <path
+      d="M16 11C12 7 19 5 16 2M25 11C21 7 28 5 25 2M34 11C30 7 37 5 34 2"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+    />
+
+
+    <path
+      d="M7 15H34V32C34 38 29.5 42 23.5 42H17.5C11.5 42 7 38 7 32V15Z"
+      fill="url(#mug-gradient)"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinejoin="round"
+    />
+
+    <path
+      d="M7 16C7 13.8 13 12 20.5 12S34 13.8 34 16"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+    />
+
+
+    <path
+      d="M34 19H37C41 19 43 22 43 26C43 30 40.5 33 36 33H34"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+
+
+    <path
+      d="M13 27H28"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      opacity=".55"
+    />
+
+    <circle cx="20.5" cy="22" r="1.3" fill="currentColor" opacity=".65" />
   </svg>
 );
 
 const IconMenu = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <line x1="4" x2="20" y1="12" y2="12" />
-    <line x1="4" x2="20" y1="6" y2="6" />
-    <line x1="4" x2="20" y1="18" y2="18" />
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 48 48"
+    fill="none"
+    className={className}
+  >
+
+    <rect
+      x="7"
+      y="7"
+      width="34"
+      height="34"
+      rx="9"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      opacity=".55"
+    />
+
+
+    <path
+      d="M16 17H32"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+    />
+
+    <path
+      d="M16 24H32"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+    />
+
+    <path
+      d="M16 31H27"
+      stroke="currentColor"
+      strokeWidth="2.5"
+      strokeLinecap="round"
+    />
+
+
+    <circle cx="34" cy="31" r="1.5" fill="currentColor" />
   </svg>
 );
 
