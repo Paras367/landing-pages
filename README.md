@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://landing-pages.vercel.app/">Live Website</a> •
+  <a href="https://paras367.github.io/landing-pages/">Live Website</a> •
   <a href="https://github.com/Paras367">Developer</a> •
   <a href="#project-collection">Projects</a>
 </p>
