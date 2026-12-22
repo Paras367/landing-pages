@@ -54,7 +54,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar cartCount={totalCount} onOpenCart={() => setIsCartOpen(true)} />
+      <Navbar onReserve={() => console.log("Open reservation modal")} />
 
       <main className="flex-1">
         <HeroSection />
