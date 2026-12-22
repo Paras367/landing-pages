@@ -223,11 +223,34 @@ const NAV_LINKS = [
   { label: "Contact", href: "#visit-us" },
 ];
 
+import {
+  Coffee,
+  Sparkles,
+  Snowflake,
+  Cookie,
+} from "lucide-react";
+
 const CHAI_CATEGORIES = [
-  { title: "Classic Blends", icon: "🫖", items: ["Masala Chai", "Kashmiri Kahwa", "Elaichi Chai"] },
-  { title: "Signature Brews", icon: "✨", items: ["Saffron Gold", "Rose Cardamom", "Ginger Spice"] },
-  { title: "Iced & Cold", icon: "🧊", items: ["Iced Masala", "Cold Brew Chai", "Chai Tonic"] },
-  { title: "Accompaniments", icon: "🍪", items: ["Bun Maska", "Osmania Biscuit", "Khari"] },
+  {
+    title: "Classic Blends",
+    icon: Coffee,
+    items: ["Masala Chai", "Kashmiri Kahwa", "Elaichi Chai"],
+  },
+  {
+    title: "Signature Brews",
+    icon: Sparkles,
+    items: ["Saffron Gold", "Rose Cardamom", "Ginger Spice"],
+  },
+  {
+    title: "Iced & Cold",
+    icon: Snowflake,
+    items: ["Iced Masala", "Cold Brew Chai", "Chai Tonic"],
+  },
+  {
+    title: "Accompaniments",
+    icon: Cookie,
+    items: ["Bun Maska", "Osmania Biscuit", "Khari"],
+  },
 ];
 
 export default function Navbar({ onReserve }: NavbarProps) {
