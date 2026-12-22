@@ -222,33 +222,32 @@ const NAV_LINKS = [
   { label: "Locations", href: "#visit-us" },
   { label: "Contact", href: "#visit-us" },
 ];
-
 import {
-  Coffee,
-  Sparkles,
-  Snowflake,
-  Cookie,
+  Coffee as LucideCoffee,
+  Sparkles as LucideSparkles,
+  Snowflake as LucideSnowflake,
+  Cookie as LucideCookie,
 } from "lucide-react";
 
 const CHAI_CATEGORIES = [
   {
     title: "Classic Blends",
-    icon: Coffee,
+    Icon: LucideCoffee,
     items: ["Masala Chai", "Kashmiri Kahwa", "Elaichi Chai"],
   },
   {
     title: "Signature Brews",
-    icon: Sparkles,
+    Icon: LucideSparkles,
     items: ["Saffron Gold", "Rose Cardamom", "Ginger Spice"],
   },
   {
     title: "Iced & Cold",
-    icon: Snowflake,
+    Icon: LucideSnowflake,
     items: ["Iced Masala", "Cold Brew Chai", "Chai Tonic"],
   },
   {
     title: "Accompaniments",
-    icon: Cookie,
+    Icon: LucideCookie,
     items: ["Bun Maska", "Osmania Biscuit", "Khari"],
   },
 ];
