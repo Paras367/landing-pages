@@ -207,12 +207,12 @@ function ChaiCard({
           <span className="bg-[#FBF6EE]/95 backdrop-blur-sm px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] text-[#2C1A12] font-bold border border-[#2C1A12]/10 shadow-sm">
             {chai.serving}
           </span>
-          {"isBestseller" in chai && chai.isBestseller && (
-            <span className="bg-[#D4A853] text-[#2C1A12] px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] font-bold flex items-center gap-1 shadow-sm">
-              <Star className="w-3 h-3 fill-current" />
-              Popular
-            </span>
-          )}
+          {typeof chai.isBestseller === "boolean" && chai.isBestseller && (
+  <span className="bg-[#D4A853] text-[#2C1A12] px-3 py-1.5 text-[10px] uppercase tracking-[0.16em] font-bold flex items-center gap-1 shadow-sm">
+    <Star className="w-3 h-3 fill-current" />
+    Popular
+  </span>
+)}
         </div>
 
         <div className="absolute top-4 right-4 bg-[#2C1A12]/90 backdrop-blur-sm text-[#D4A853] px-3 py-1.5 text-[10px] uppercase tracking-[0.14em] flex items-center gap-1.5 border border-[#D4A853]/20">
