@@ -1,20 +1,91 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import {
-  Menu,
-  X,
-  Search,
-  MapPin,
-  Phone,
-  Clock,
-  ChevronDown,
-  Instagram,
-  Facebook,
-  Twitter,
-} from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
+// --- Inline SVG Icons (Zero Dependencies) ---
+const IconMug = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+    <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+    <line x1="6" x2="6" y1="2" y2="4" />
+    <line x1="10" x2="10" y1="2" y2="4" />
+    <line x1="14" x2="14" y1="2" y2="4" />
+  </svg>
+);
+
+const IconMenu = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <line x1="4" x2="20" y1="12" y2="12" />
+    <line x1="4" x2="20" y1="6" y2="6" />
+    <line x1="4" x2="20" y1="18" y2="18" />
+  </svg>
+);
+
+const IconX = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M18 6 6 18" />
+    <path d="m6 6 12 12" />
+  </svg>
+);
+
+const IconSearch = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <circle cx="11" cy="11" r="8" />
+    <path d="m21 21-4.3-4.3" />
+  </svg>
+);
+
+const IconMapPin = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+    <circle cx="12" cy="10" r="3" />
+  </svg>
+);
+
+const IconPhone = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+  </svg>
+);
+
+const IconClock = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <circle cx="12" cy="12" r="10" />
+    <polyline points="12 6 12 12 16 14" />
+  </svg>
+);
+
+const IconChevronDown = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="m6 9 6 6 6-6" />
+  </svg>
+);
+
+const IconMail = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <rect width="20" height="16" x="2" y="4" rx="2" />
+    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+  </svg>
+);
+
+const IconGlobe = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <circle cx="12" cy="12" r="10" />
+    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+    <path d="M2 12h20" />
+  </svg>
+);
+
+const IconShare = ({ className }: { className?: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
+    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+    <polyline points="16 6 12 2 8 6" />
+    <line x1="12" x2="12" y1="2" y2="15" />
+  </svg>
+);
+
+// --- Component ---
 interface NavbarProps {
   onReserve?: () => void;
 }
@@ -29,26 +100,10 @@ const NAV_LINKS = [
 ];
 
 const CHAI_CATEGORIES = [
-  {
-    title: "Classic Blends",
-    icon: "🫖",
-    items: ["Masala Chai", "Kashmiri Kahwa", "Elaichi Chai"],
-  },
-  {
-    title: "Signature Brews",
-    icon: "✨",
-    items: ["Saffron Gold", "Rose Cardamom", "Ginger Spice"],
-  },
-  {
-    title: "Iced & Cold",
-    icon: "🧊",
-    items: ["Iced Masala", "Cold Brew Chai", "Chai Tonic"],
-  },
-  {
-    title: "Accompaniments",
-    icon: "🍪",
-    items: ["Bun Maska", "Osmania Biscuit", "Khari"],
-  },
+  { title: "Classic Blends", icon: "🫖", items: ["Masala Chai", "Kashmiri Kahwa", "Elaichi Chai"] },
+  { title: "Signature Brews", icon: "✨", items: ["Saffron Gold", "Rose Cardamom", "Ginger Spice"] },
+  { title: "Iced & Cold", icon: "🧊", items: ["Iced Masala", "Cold Brew Chai", "Chai Tonic"] },
+  { title: "Accompaniments", icon: "🍪", items: ["Bun Maska", "Osmania Biscuit", "Khari"] },
 ];
 
 export default function Navbar({ onReserve }: NavbarProps) {
@@ -63,7 +118,7 @@ export default function Navbar({ onReserve }: NavbarProps) {
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
-  const dropdownTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const dropdownTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Scroll + progress tracking
   useEffect(() => {
@@ -164,16 +219,14 @@ export default function Navbar({ onReserve }: NavbarProps) {
           >
             <div className="max-w-7xl mx-auto px-5 sm:px-8 py-2.5 flex items-center justify-center gap-3 text-[11px] sm:text-xs tracking-[0.15em] uppercase">
               <span className="text-[#D4A853]">✦</span>
-              <span>
-                Visit us today · Freshly brewed chai served from 7 AM to 10 PM
-              </span>
+              <span>Visit us today · Freshly brewed chai served from 7 AM to 10 PM</span>
               <span className="text-[#D4A853]">✦</span>
               <button
                 onClick={() => setAnnouncementOpen(false)}
                 className="absolute right-3 sm:right-5 p-1 hover:text-[#D4A853] transition-colors cursor-pointer"
                 aria-label="Dismiss announcement"
               >
-                <X className="w-3.5 h-3.5" />
+                <IconX className="w-3.5 h-3.5" />
               </button>
             </div>
           </motion.div>
@@ -200,13 +253,9 @@ export default function Navbar({ onReserve }: NavbarProps) {
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
           {/* Brand */}
-          <a
-            href="#home"
-            className="flex items-center gap-3 group focus:outline-none"
-            aria-label="CHAIWALA Home"
-          >
+          <a href="#home" className="flex items-center gap-3 group focus:outline-none" aria-label="CHAIWALA Home">
             <span className="w-10 h-10 rounded-full bg-[#2C1A12] text-[#FBF6EE] flex items-center justify-center transition-transform duration-300 group-hover:scale-105 group-hover:rotate-[-6deg]">
-              <i className="fa-solid fa-mug-hot text-sm text-[#D4A853]" aria-hidden="true" />
+              <IconMug className="w-5 h-5 text-[#D4A853]" />
             </span>
             <div className="flex flex-col leading-none">
               <span className="font-serif text-xl sm:text-2xl font-semibold tracking-[0.14em] text-[#2C1A12]">
@@ -219,11 +268,7 @@ export default function Navbar({ onReserve }: NavbarProps) {
           </a>
 
           {/* Desktop Navigation */}
-          <nav
-            className="hidden lg:flex items-center gap-8"
-            aria-label="Primary"
-            ref={dropdownRef}
-          >
+          <nav className="hidden lg:flex items-center gap-8" aria-label="Primary" ref={dropdownRef}>
             {NAV_LINKS.map((item) => {
               const isActive = activeSection === item.href;
               return (
@@ -242,9 +287,7 @@ export default function Navbar({ onReserve }: NavbarProps) {
                       }
                     }}
                     className={`editorial-link relative text-sm font-medium tracking-wide py-2 transition-colors ${
-                      isActive
-                        ? "text-[#B85335]"
-                        : "text-[#2C1A12]/85 hover:text-[#B85335]"
+                      isActive ? "text-[#B85335]" : "text-[#2C1A12]/85 hover:text-[#B85335]"
                     }`}
                     aria-current={isActive ? "page" : undefined}
                   >
@@ -255,7 +298,7 @@ export default function Navbar({ onReserve }: NavbarProps) {
                       }`}
                     />
                     {item.hasDropdown && (
-                      <ChevronDown
+                      <IconChevronDown
                         className={`inline-block w-3.5 h-3.5 ml-1 transition-transform duration-300 ${
                           openDropdown === "our-chai" ? "rotate-180" : ""
                         }`}
@@ -328,7 +371,7 @@ export default function Navbar({ onReserve }: NavbarProps) {
               aria-label="Open search (press /)"
               title="Search (press /)"
             >
-              <Search className="w-4 h-4" />
+              <IconSearch className="w-4 h-4" />
             </button>
 
             {/* Reserve CTA */}
@@ -348,7 +391,7 @@ export default function Navbar({ onReserve }: NavbarProps) {
               aria-label={mobileOpen ? "Close menu" : "Open menu"}
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+              {mobileOpen ? <IconX className="w-6 h-6" /> : <IconMenu className="w-6 h-6" />}
             </button>
           </div>
         </div>
@@ -376,9 +419,7 @@ export default function Navbar({ onReserve }: NavbarProps) {
                       }`}
                     >
                       <span>{item.label}</span>
-                      {isActive && (
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#B85335]" />
-                      )}
+                      {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[#B85335]" />}
                     </a>
                   );
                 })}
@@ -392,25 +433,25 @@ export default function Navbar({ onReserve }: NavbarProps) {
                     href="tel:+919876543210"
                     className="flex items-center gap-3 text-sm text-[#2C1A12]/80 hover:text-[#B85335] transition-colors"
                   >
-                    <Phone className="w-4 h-4 text-[#D4A853]" />
+                    <IconPhone className="w-4 h-4 text-[#D4A853]" />
                     +91 98765 43210
                   </a>
                   <div className="flex items-center gap-3 text-sm text-[#2C1A12]/80">
-                    <Clock className="w-4 h-4 text-[#D4A853]" />
+                    <IconClock className="w-4 h-4 text-[#D4A853]" />
                     7:00 AM – 10:00 PM · Daily
                   </div>
                   <div className="flex items-start gap-3 text-sm text-[#2C1A12]/80">
-                    <MapPin className="w-4 h-4 text-[#D4A853] mt-0.5 flex-shrink-0" />
+                    <IconMapPin className="w-4 h-4 text-[#D4A853] mt-0.5 flex-shrink-0" />
                     12, Tea Garden Lane, Mumbai
                   </div>
                 </div>
 
-                {/* Socials */}
+                {/* Socials / Links */}
                 <div className="flex items-center gap-4 pt-5 mt-2 border-t border-[#2C1A12]/15">
                   {[
-                    { Icon: Instagram, label: "Instagram" },
-                    { Icon: Facebook, label: "Facebook" },
-                    { Icon: Twitter, label: "Twitter" },
+                    { Icon: IconMail, label: "Email Us" },
+                    { Icon: IconGlobe, label: "Website" },
+                    { Icon: IconShare, label: "Share" },
                   ].map(({ Icon, label }) => (
                     <a
                       key={label}
@@ -463,7 +504,7 @@ export default function Navbar({ onReserve }: NavbarProps) {
               aria-label="Search"
             >
               <div className="flex items-center gap-3 px-6 py-5 border-b border-[#2C1A12]/10">
-                <Search className="w-5 h-5 text-[#B85335] flex-shrink-0" />
+                <IconSearch className="w-5 h-5 text-[#B85335] flex-shrink-0" />
                 <input
                   ref={searchInputRef}
                   type="text"
@@ -480,7 +521,7 @@ export default function Navbar({ onReserve }: NavbarProps) {
                   className="p-1 hover:text-[#B85335] transition-colors cursor-pointer"
                   aria-label="Close search"
                 >
-                  <X className="w-4 h-4" />
+                  <IconX className="w-4 h-4" />
                 </button>
               </div>
 
@@ -511,9 +552,7 @@ export default function Navbar({ onReserve }: NavbarProps) {
                     </p>
                     {CHAI_CATEGORIES.flatMap((cat) =>
                       cat.items
-                        .filter((item) =>
-                          item.toLowerCase().includes(searchQuery.toLowerCase())
-                        )
+                        .filter((item) => item.toLowerCase().includes(searchQuery.toLowerCase()))
                         .map((item) => (
                           <a
                             key={item}
@@ -526,9 +565,7 @@ export default function Navbar({ onReserve }: NavbarProps) {
                         ))
                     )}
                     {CHAI_CATEGORIES.flatMap((cat) =>
-                      cat.items.filter((item) =>
-                        item.toLowerCase().includes(searchQuery.toLowerCase())
-                      )
+                      cat.items.filter((item) => item.toLowerCase().includes(searchQuery.toLowerCase()))
                     ).length === 0 && (
                       <p className="text-sm text-[#2C1A12]/50 py-4 text-center">
                         No results found. Try another search.
