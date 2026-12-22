@@ -463,29 +463,41 @@ export default function Navbar({ onReserve }: NavbarProps) {
                         className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-[640px] bg-[#FBF6EE] border border-[#2C1A12]/10 shadow-xl rounded-sm overflow-hidden"
                       >
                         <div className="p-6 grid grid-cols-2 gap-6">
-                          {CHAI_CATEGORIES.map((cat) => (
-                            <div key={cat.title}>
-                              <div className="flex items-center gap-2 mb-3 pb-2 border-b border-[#2C1A12]/10">
-                                <span className="text-lg">{cat.Icon}</span>
-                                <h3 className="font-serif text-sm font-semibold text-[#2C1A12] tracking-wide">
-                                  {cat.title}
-                                </h3>
-                              </div>
-                              <ul className="space-y-1.5">
-                                {cat.items.map((sub) => (
-                                  <li key={sub}>
-                                    <a
-                                      href="#menu"
-                                      onClick={() => setOpenDropdown(null)}
-                                      className="block text-sm text-[#2C1A12]/75 hover:text-[#B85335] hover:translate-x-1 transition-all duration-200 py-0.5"
-                                    >
-                                      {sub}
-                                    </a>
-                                  </li>
-                                ))}
-                              </ul>
-                            </div>
-                          ))}
+                          
+{CHAI_CATEGORIES.map((cat) => {
+  const CategoryIcon = cat.Icon;
+
+  return (
+    <div key={cat.title}>
+      <div className="flex items-center gap-2 mb-3 pb-2 border-b border-[#2C1A12]/10">
+        <CategoryIcon
+          size={20}
+          strokeWidth={1.7}
+          className="text-[#B85335]"
+        />
+
+        <h3 className="font-serif text-sm font-semibold text-[#2C1A12] tracking-wide">
+          {cat.title}
+        </h3>
+      </div>
+
+      <ul className="space-y-1.5">
+        {cat.items.map((sub) => (
+          <li key={sub}>
+            <a
+              href="#menu"
+              onClick={() => setOpenDropdown(null)}
+              className="block text-sm text-[#2C1A12]/75 hover:text-[#B85335] hover:translate-x-1 transition-all duration-200 py-0.5"
+            >
+              {sub}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+})}
+
                         </div>
                         <div className="bg-[#2C1A12]/[0.03] px-6 py-3 flex items-center justify-between border-t border-[#2C1A12]/10">
                           <span className="text-xs text-[#2C1A12]/70 tracking-wide">
