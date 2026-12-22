@@ -25,6 +25,77 @@
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 }
 
+/* Premium Animated Arrow Icons */
+
+.arrow-icon {
+  overflow: visible;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.arrow-line,
+.arrow-head {
+  transition:
+    stroke-dasharray 0.5s ease,
+    stroke-dashoffset 0.5s ease,
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Right arrow hover */
+.arrow-icon-right:hover {
+  transform: translateX(4px);
+}
+
+/* Left arrow hover */
+.arrow-icon-left:hover {
+  transform: translateX(-4px);
+}
+
+/* Animated arrow head */
+.arrow-icon-right:hover .arrow-head {
+  transform: translateX(1px);
+}
+
+.arrow-icon-left:hover .arrow-head {
+  transform: translateX(-1px);
+}
+
+/* Smooth initial stroke reveal */
+.arrow-icon .arrow-line {
+  stroke-dasharray: 14;
+  stroke-dashoffset: 0;
+}
+
+.arrow-icon .arrow-head {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 0;
+}
+
+/* Interactive parent buttons */
+button:hover .arrow-icon-right,
+a:hover .arrow-icon-right {
+  transform: translateX(4px);
+}
+
+button:hover .arrow-icon-left,
+a:hover .arrow-icon-left {
+  transform: translateX(-4px);
+}
+
+button:active .arrow-icon,
+a:active .arrow-icon {
+  transform: scale(0.88);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow-icon,
+  .arrow-line,
+  .arrow-head {
+    transition: none !important;
+  }
+}
+
 html {
   scroll-behavior: smooth;
 }
