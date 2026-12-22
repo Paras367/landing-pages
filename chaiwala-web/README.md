@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ☕ CHAIWALA
+### *Rooted in Tradition. Brewed With Love.*
 
-## Getting Started
+<p align="center">
+  <a href="https://paras367-chaiwala-web.vercel.app/">
+    <img src="https://img.shields.io/badge/LIVE_DEMO-Visit_Website-C47A3A?style=for-the-badge&logo=vercel&logoColor=white" />
+  </a>
+  <img src="https://img.shields.io/badge/PROJECT-Landing_Page-3D241C?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/STATUS-Demo-E8B56A?style=for-the-badge" />
+</p>
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### 🍂 About
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+A beautifully crafted landing page concept inspired by India's traditional chai culture, combining heritage, authentic flavours, and the warmth of a neighbourhood tea house.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### ✦ Features
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| | |
+|:---|:---|
+| ☕ | Traditional chai collection |
+| 🌿 | Ingredients & brewing showcase |
+| 🏡 | Heritage-inspired brand storytelling |
+| 💬 | Guest testimonials |
+| 📍 | Location & interactive map section |
+| 📱 | Responsive landing page experience |
 
-## Learn More
+### ◈ Project Information
 
-To learn more about Next.js, take a look at the following resources:
+- **Brand:** CHAIWALA
+- **Category:** Food & Beverage
+- **Type:** Website / Landing Page Demo
+- **Directory:** `landing-pages/chaiwala-web`
+- **Live:** [Open Website ↗](https://paras367-chaiwala-web.vercel.app/)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### ⚠ Disclaimer
 
-## Deploy on Vercel
+This is an independent website demonstration created for educational and portfolio showcase purposes. CHAIWALA is a fictional brand concept. Business details, testimonials, contact information, and location are placeholders. No actual business affiliation or operation is implied.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+<p align="center">
+  <b>☕ CHAIWALA</b><br/>
+  <sub>A little tradition in every cup.</sub>
+</p>
