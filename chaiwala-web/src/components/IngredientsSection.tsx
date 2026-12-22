@@ -5,9 +5,7 @@ import Image from "next/image";
 import { motion, AnimatePresence, useMotionValue, useTransform } from "framer-motion";
 import { INGREDIENTS } from "@/data/chaiData";
 
-
 // --- Premium Inline SVG Icons (Zero Dependencies) ---
-
 const IconMapPin = ({ className }: { className?: string }) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
@@ -20,13 +18,8 @@ const IconMapPin = ({ className }: { className?: string }) => (
     className={className}
     aria-hidden="true"
   >
-    {/* Pin silhouette */}
     <path d="M19.5 10.1c0 5.2-7.5 11.4-7.5 11.4S4.5 15.3 4.5 10.1a7.5 7.5 0 1 1 15 0Z" />
-
-    {/* Inner location marker */}
     <circle cx="12" cy="10" r="2.65" />
-
-    {/* Subtle center detail */}
     <circle cx="12" cy="10" r=".65" fill="currentColor" stroke="none" />
   </svg>
 );
@@ -43,17 +36,11 @@ const IconFlame = ({ className }: { className?: string }) => (
     className={className}
     aria-hidden="true"
   >
-    {/* Outer flame */}
     <path d="M12.2 2.5c.7 2.8 2.3 4.4 4.1 6.1 2.1 2 3.2 4.1 3.2 6.4a7.5 7.5 0 0 1-15 0c0-2.1.9-4.1 2.5-5.8.1 2.1 1.1 3.4 2.4 3.7-.6-3.7.3-7.2 2.8-10.4Z" />
-
-    {/* Inner flame */}
     <path d="M12.1 12.1c1.3 1.5 2.3 2.7 2.3 4.2a2.5 2.5 0 0 1-5 0c0-1.5.9-2.8 2.7-4.2Z" />
-
-    {/* Flame core */}
     <path d="M12 15.1c.5.7.8 1.2.8 1.8a.8.8 0 0 1-1.6 0c0-.6.3-1.2.8-1.8Z" fill="currentColor" stroke="none" />
   </svg>
 );
-
 
 // --- Injected Styles for Advanced CSS Effects ---
 const InjectedStyles = () => (
@@ -248,8 +235,8 @@ function IngredientSpotlight({ active }: { active: (typeof INGREDIENTS)[0] }) {
                 Preparation
               </p>
               <p className="text-xs text-[#FBF6EE]/70 leading-relaxed">
-                {active.preparation ||
-                  "Slow-simmered over a low flame to extract the deepest, most authentic flavors without bitterness."}
+                {/* Note: To make this dynamic, add 'preparation?: string' to your IngredientItem type in chaiData.ts */}
+                Slow-simmered over a low flame to extract the deepest, most authentic flavors without bitterness.
               </p>
             </div>
           </motion.div>
@@ -272,7 +259,7 @@ export default function IngredientsSection() {
         id="ingredients"
         className="relative py-24 sm:py-32 bg-[#1F3A2C] text-[#FBF6EE] overflow-hidden"
       >
-        {/* Ambient Background Glow (Adapted from tth-18 radial gradient) */}
+        {/* Ambient Background Glow */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-[radial-gradient(90%_70%_at_50%_25%,rgba(212,168,83,0.08),transparent_72%)] pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-5 sm:px-8 relative z-10">
