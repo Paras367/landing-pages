@@ -466,7 +466,7 @@ export default function Navbar({ onReserve }: NavbarProps) {
                           {CHAI_CATEGORIES.map((cat) => (
                             <div key={cat.title}>
                               <div className="flex items-center gap-2 mb-3 pb-2 border-b border-[#2C1A12]/10">
-                                <span className="text-lg">{cat.icon}</span>
+                                <span className="text-lg">{cat.Icon}</span>
                                 <h3 className="font-serif text-sm font-semibold text-[#2C1A12] tracking-wide">
                                   {cat.title}
                                 </h3>
