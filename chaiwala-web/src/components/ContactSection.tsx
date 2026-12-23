@@ -67,6 +67,8 @@ const IconCheck = ({ className }: { className?: string }) => (
 
 const InjectedStyles = () => (
   <style>{`
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+    
     .cat-16-wrapper {
       --paper: #2C1A12;
       --cream: #FBF6EE;
@@ -81,7 +83,7 @@ const InjectedStyles = () => (
       cursor: crosshair;
     }
     .cat-16a__word {
-      font-family: 'Recursive', 'Inter', system-ui, sans-serif; /* Fallback included */
+      font-family: 'Inter', system-ui, sans-serif;
       font-size: clamp(40px, 7vw, 96px);
       color: var(--paper);
       letter-spacing: -0.02em;
@@ -90,8 +92,8 @@ const InjectedStyles = () => (
     .cat-16a__word i {
       display: inline-block;
       font-style: normal;
-      font-variation-settings: 'wght' 380, 'CASL' 0, 'slnt' 0;
-      transition: font-variation-settings 0.22s ease-out;
+      font-variation-settings: 'wght' 380;
+      /* Transitions are now handled inline for combined properties */
     }
     .cat-16a__sub {
       margin-top: 16px;
@@ -115,27 +117,28 @@ const InjectedStyles = () => (
       justify-content: space-between;
       gap: 24px;
       padding: 18px 12px;
-      font-family: 'Recursive', 'Inter', system-ui, sans-serif;
+      font-family: 'Inter', system-ui, sans-serif;
       font-size: clamp(22px, 3vw, 32px);
       color: var(--paper);
       text-decoration: none;
       border-bottom: 1px solid rgba(44, 26, 18, 0.1);
-      font-variation-settings: 'wght' 350, 'CASL' 0, 'slnt' 0;
-      transition: font-variation-settings 0.35s ease, color 0.3s, background-color 0.3s;
+      font-variation-settings: 'wght' 350;
+      transition: font-variation-settings 0.35s ease, color 0.3s, background-color 0.3s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
       border-radius: 8px;
     }
     .cat-16b__item em {
       font-style: normal;
       font-size: 0.5em;
       color: rgba(44, 26, 18, 0.5);
-      font-variation-settings: 'wght' 400, 'CASL' 0, 'slnt' 0;
+      font-variation-settings: 'wght' 400;
       transition: color 0.3s;
     }
     .cat-16b__item:hover,
     .cat-16b__item:focus-visible {
       color: var(--accent);
       background-color: rgba(184, 83, 53, 0.04);
-      font-variation-settings: 'wght' 850, 'CASL' 0.5, 'slnt' -4;
+      font-variation-settings: 'wght' 850;
+      transform: translateX(8px); /* Guaranteed visible movement */
     }
     .cat-16b__item:hover em,
     .cat-16b__item:focus-visible em {
@@ -143,7 +146,7 @@ const InjectedStyles = () => (
     }
     .cat-16b__item:focus-visible {
       outline: 2px solid var(--accent);
-      outline-offset: 4px;
+      outline-offset4px;
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -161,7 +164,7 @@ const VariableHeading = ({ text }: { text: string }) => {
   useEffect(() => {
     const wrap = wrapRef.current;
     if (!wrap) return;
-    const els = Array.from(wrap.querySelectorAll('i'));
+    const els = Array.from(wrap.querySelectorAll('i')) as HTMLElement[];
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     
     let raf = 0;
@@ -169,8 +172,17 @@ const VariableHeading = ({ text }: { text: string }) => {
       els.forEach((el) => {
         const r = el.getBoundingClientRect();
         const d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2));
-        const w = Math.max(350, 920 - d * 2.6);
-        (el as HTMLElement).style.fontVariationSettings = `'wght' ${Math.round(w)}, 'CASL' 0, 'slnt' 0`;
+        
+        // 1. Variable Font Weight (Inter supports 100-900)
+        const w = Math.max(100, 900 - d * 2.5);
+        
+        // 2. Fallback Visuals (Scale & Opacity) to guarantee the effect is seen
+        const scale = Math.max(1, 1.15 - (d * 0.0015));
+        const opacity = Math.max(0.3, 1 - (d * 0.0025));
+        
+        el.style.fontVariationSettings = `'wght' ${Math.round(w)}`;
+        el.style.transform = `scale(${scale})`;
+        el.style.opacity = `${opacity}`;
       });
     };
 
@@ -181,7 +193,9 @@ const VariableHeading = ({ text }: { text: string }) => {
 
     const handleLeave = () => {
       els.forEach((el) => {
-        (el as HTMLElement).style.fontVariationSettings = "'wght' 380, 'CASL' 0, 'slnt' 0";
+        el.style.fontVariationSettings = `'wght' 380`;
+        el.style.transform = `scale(1)`;
+        el.style.opacity = `1`;
       });
     };
 
@@ -199,7 +213,16 @@ const VariableHeading = ({ text }: { text: string }) => {
     <div ref={wrapRef} className="cat-16a__stage">
       <h2 className="cat-16a__word">
         {text.split('').map((char, i) => (
-          <i key={i}>{char === ' ' ? '\u00A0' : char}</i>
+          <i 
+            key={i} 
+            style={{ 
+              display: 'inline-block', 
+              transition: 'font-variation-settings 0.2s ease-out, transform 0.2s ease-out, opacity 0.2s ease-out',
+              willChange: 'transform, opacity'
+            }}
+          >
+            {char === ' ' ? '\u00A0' : char}
+          </i>
         ))}
       </h2>
       <p className="cat-16a__sub">Move your cursor across the text</p>
