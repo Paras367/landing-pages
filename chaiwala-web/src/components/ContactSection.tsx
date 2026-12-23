@@ -3,66 +3,188 @@
 import { useState, useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 
+
 const IconMapPin = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
-    <circle cx="12" cy="10" r="3" />
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" className={className}>
+    <defs>
+      <linearGradient id="pinBody" x1="7" y1="3" x2="25" y2="29" gradientUnits="userSpaceOnUse">
+        <stop stopColor="currentColor" />
+        <stop offset=".55" stopColor="currentColor" stopOpacity=".85" />
+        <stop offset="1" stopColor="currentColor" stopOpacity=".48" />
+      </linearGradient>
+      <linearGradient id="pinHighlight" x1="9" y1="4" x2="18" y2="18" gradientUnits="userSpaceOnUse">
+        <stop stopColor="white" stopOpacity=".65" />
+        <stop offset="1" stopColor="white" stopOpacity="0" />
+      </linearGradient>
+      <filter id="pinShadow" x="1" y="1" width="30" height="31" filterUnits="userSpaceOnUse">
+        <feGaussianBlur stdDeviation="1.4" />
+      </filter>
+    </defs>
+    <path d="M16 29S4 19.6 4 12.5a12 12 0 1 1 24 0C28 19.6 16 29 16 29Z" fill="currentColor" opacity=".2" transform="translate(0 1)" filter="url(#pinShadow)" />
+    <path d="M16 28S4.5 19 4.5 12.5a11.5 11.5 0 1 1 23 0C27.5 19 16 28 16 28Z" fill="url(#pinBody)" stroke="currentColor" strokeWidth="1.2" />
+    <path d="M16 26S6.5 18.2 6.5 12.5a9.5 9.5 0 0 1 19 0c0 5.7-9.5 13.5-9.5 13.5Z" fill="url(#pinHighlight)" opacity=".65" />
+    <circle cx="16" cy="12.5" r="5" fill="white" fillOpacity=".2" stroke="white" strokeOpacity=".8" strokeWidth="1.3" />
+    <circle cx="16" cy="12.5" r="2.5" fill="white" />
   </svg>
 );
 
 const IconClock = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <circle cx="12" cy="12" r="10" />
-    <polyline points="12 6 12 12 16 14" />
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" className={className}>
+    <defs>
+      <linearGradient id="clockBody" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse">
+        <stop stopColor="currentColor" />
+        <stop offset=".65" stopColor="currentColor" stopOpacity=".75" />
+        <stop offset="1" stopColor="currentColor" stopOpacity=".5" />
+      </linearGradient>
+      <linearGradient id="clockGlass" x1="9" y1="5" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+        <stop stopColor="white" stopOpacity=".5" />
+        <stop offset="1" stopColor="white" stopOpacity="0" />
+      </linearGradient>
+      <filter id="clockShadow" x="1" y="1" width="30" height="30">
+        <feGaussianBlur stdDeviation="1.5" />
+      </filter>
+    </defs>
+    <circle cx="16" cy="17" r="13" fill="currentColor" opacity=".18" filter="url(#clockShadow)" />
+    <circle cx="16" cy="15" r="12" fill="url(#clockBody)" stroke="currentColor" strokeWidth="1.2" />
+    <circle cx="16" cy="15" r="9.5" fill="url(#clockGlass)" stroke="white" strokeOpacity=".35" />
+    <circle cx="16" cy="15" r="1.6" fill="white" />
+    <path d="M16 7.5V15l5.5 3.3" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M11 4.8a10.8 10.8 0 0 1 9-1" stroke="white" strokeOpacity=".65" strokeWidth="1.4" strokeLinecap="round" />
   </svg>
 );
 
 const IconPhone = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" className={className}>
+    <defs>
+      <linearGradient id="phoneBody" x1="7" y1="3" x2="25" y2="29" gradientUnits="userSpaceOnUse">
+        <stop stopColor="currentColor" />
+        <stop offset=".55" stopColor="currentColor" stopOpacity=".85" />
+        <stop offset="1" stopColor="currentColor" stopOpacity=".55" />
+      </linearGradient>
+      <linearGradient id="phoneLight" x1="8" y1="5" x2="20" y2="23" gradientUnits="userSpaceOnUse">
+        <stop stopColor="white" stopOpacity=".65" />
+        <stop offset="1" stopColor="white" stopOpacity="0" />
+      </linearGradient>
+    </defs>
+    <path d="M10 4.1 13.5 3l3.1 6.4-3.4 2.9a19 19 0 0 0 6.5 6.5l2.9-3.4 6.4 3.1-1.1 3.5a4 4 0 0 1-4.5 2.8A26 26 0 0 1 7.2 11.1 4 4 0 0 1 10 6.6Z" fill="currentColor" opacity=".15" transform="translate(0 2)" />
+    <path d="M9.3 3.3 12.7 2.5l3.1 6.3-3.3 2.9a18 18 0 0 0 5.8 5.8l2.9-3.3 6.3 3.1-.8 3.4a3.8 3.8 0 0 1-4.4 2.8A25 25 0 0 1 6.5 10.1a3.8 3.8 0 0 1 2.8-4.4Z" fill="url(#phoneBody)" stroke="currentColor" strokeWidth="1" strokeLinejoin="round" />
+    <path d="M9.3 3.3 12.7 2.5l3.1 6.3-3.3 2.9a18 18 0 0 0 5.8 5.8l2.9-3.3 6.3 3.1" stroke="url(#phoneLight)" strokeWidth="2" strokeLinecap="round" />
+    <path d="M7 5.5c.5-1.4 1.5-2.3 2.9-2.2" stroke="white" strokeOpacity=".8" strokeWidth="1.3" strokeLinecap="round" />
   </svg>
 );
 
 const IconMail = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <rect width="20" height="16" x="2" y="4" rx="2" />
-    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" className={className}>
+    <defs>
+      <linearGradient id="mailBody" x1="4" y1="6" x2="27" y2="27" gradientUnits="userSpaceOnUse">
+        <stop stopColor="currentColor" />
+        <stop offset="1" stopColor="currentColor" stopOpacity=".55" />
+      </linearGradient>
+      <linearGradient id="mailFlap" x1="6" y1="7" x2="16" y2="20" gradientUnits="userSpaceOnUse">
+        <stop stopColor="white" stopOpacity=".7" />
+        <stop offset="1" stopColor="white" stopOpacity=".12" />
+      </linearGradient>
+    </defs>
+    <rect x="3" y="7" width="26" height="20" rx="3.5" fill="currentColor" opacity=".15" transform="translate(0 1.5)" />
+    <rect x="3" y="5" width="26" height="20" rx="3.5" fill="url(#mailBody)" stroke="currentColor" strokeWidth="1.2" />
+    <path d="m4 8 10.3 8.2a2.8 2.8 0 0 0 3.4 0L28 8" fill="url(#mailFlap)" stroke="white" strokeOpacity=".8" strokeWidth="1.5" strokeLinejoin="round" />
+    <path d="m4 23 8.5-7M28 23l-8.5-7" stroke="white" strokeOpacity=".45" strokeWidth="1.2" strokeLinecap="round" />
+    <path d="M7 6.8h7" stroke="white" strokeOpacity=".55" strokeWidth="1.2" strokeLinecap="round" />
   </svg>
 );
 
 const IconExternalLink = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-    <polyline points="15 3 21 3 21 9" />
-    <line x1="10" x2="21" y1="14" y2="3" />
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" className={className}>
+    <defs>
+      <linearGradient id="externalBody" x1="4" y1="8" x2="24" y2="28" gradientUnits="userSpaceOnUse">
+        <stop stopColor="currentColor" />
+        <stop offset="1" stopColor="currentColor" stopOpacity=".5" />
+      </linearGradient>
+    </defs>
+    <rect x="3.5" y="9" width="19" height="19" rx="3.5" fill="currentColor" opacity=".15" transform="translate(0 1)" />
+    <path d="M19 15v8a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V13a3 3 0 0 1 3-3h8" fill="url(#externalBody)" stroke="currentColor" strokeWidth="1.3" />
+    <path d="M17 4h11v11M28 4 14 18" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" opacity=".25" transform="translate(0 1)" />
+    <path d="M17 4h11v11M28 4 14 18" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="M18 5h8" stroke="white" strokeOpacity=".65" strokeWidth="1" strokeLinecap="round" />
   </svg>
 );
 
 const IconInstagram = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" className={className}>
+    <defs>
+      <linearGradient id="instaBody" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse">
+        <stop stopColor="currentColor" />
+        <stop offset=".5" stopColor="currentColor" stopOpacity=".85" />
+        <stop offset="1" stopColor="currentColor" stopOpacity=".55" />
+      </linearGradient>
+      <linearGradient id="instaGlass" x1="8" y1="5" x2="22" y2="25" gradientUnits="userSpaceOnUse">
+        <stop stopColor="white" stopOpacity=".4" />
+        <stop offset="1" stopColor="white" stopOpacity="0" />
+      </linearGradient>
+    </defs>
+    <rect x="3" y="4" width="26" height="26" rx="7" fill="currentColor" opacity=".17" transform="translate(0 1)" />
+    <rect x="3" y="3" width="26" height="26" rx="7" fill="url(#instaBody)" stroke="currentColor" strokeWidth="1.3" />
+    <rect x="6" y="6" width="20" height="20" rx="5" fill="url(#instaGlass)" stroke="white" strokeOpacity=".4" />
+    <circle cx="16" cy="16" r="6" fill="currentColor" fillOpacity=".15" stroke="white" strokeWidth="1.8" />
+    <circle cx="16" cy="16" r="3.1" fill="white" fillOpacity=".35" />
+    <circle cx="23" cy="9" r="1.7" fill="white" />
+    <path d="M8 7.5c2.5-2 6-2.5 9-2" stroke="white" strokeOpacity=".55" strokeWidth="1.2" strokeLinecap="round" />
   </svg>
 );
 
 const IconFacebook = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" className={className}>
+    <defs>
+      <linearGradient id="facebookBody" x1="7" y1="3" x2="25" y2="29" gradientUnits="userSpaceOnUse">
+        <stop stopColor="currentColor" />
+        <stop offset="1" stopColor="currentColor" stopOpacity=".65" />
+      </linearGradient>
+      <linearGradient id="facebookHighlight" x1="10" y1="5" x2="22" y2="25" gradientUnits="userSpaceOnUse">
+        <stop stopColor="white" stopOpacity=".65" />
+        <stop offset="1" stopColor="white" stopOpacity="0" />
+      </linearGradient>
+    </defs>
+    <rect x="4" y="3" width="24" height="26" rx="6" fill="currentColor" opacity=".18" transform="translate(0 1)" />
+    <rect x="4" y="3" width="24" height="26" rx="6" fill="url(#facebookBody)" stroke="currentColor" strokeWidth="1.2" />
+    <path d="M18.5 28V17.5h4l.7-4.5h-4.7v-2.8c0-1.3.6-2.2 2.4-2.2h2.5V4.1c-.9-.1-2.2-.2-3.7-.2-3.8 0-6.2 2.3-6.2 6.5V13H10v4.5h3.5V28Z" fill="url(#facebookHighlight)" stroke="white" strokeWidth="1.2" strokeLinejoin="round" />
+    <path d="M8 5.5c2.5-1.5 5.5-1.8 8-1.5" stroke="white" strokeOpacity=".5" strokeWidth="1.2" strokeLinecap="round" />
   </svg>
 );
 
 const IconTwitter = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" className={className}>
+    <defs>
+      <linearGradient id="twitterBody" x1="4" y1="5" x2="28" y2="27" gradientUnits="userSpaceOnUse">
+        <stop stopColor="currentColor" />
+        <stop offset="1" stopColor="currentColor" stopOpacity=".6" />
+      </linearGradient>
+    </defs>
+    <path d="M28 7.2c-1 .5-2 .8-3.1 1 1.1-.9 1.9-2.1 2.3-3.5-1.1.7-2.3 1.2-3.7 1.4a5.7 5.7 0 0 0-9.7 5.2A16.2 16.2 0 0 1 2.1 5.3a5.7 5.7 0 0 0 1.8 7.6c-.9 0-1.8-.3-2.6-.7v.1a5.7 5.7 0 0 0 4.6 5.6c-.8.2-1.7.3-2.6.1a5.7 5.7 0 0 0 5.3 4A11.5 11.5 0 0 1 1.5 24c-.4 0-.9 0-1.3-.1a16.2 16.2 0 0 0 8.8 2.6c10.6 0 16.4-8.8 16.4-16.4v-.7c1-.7 1.9-1.4 2.6-2.2Z" fill="url(#twitterBody)" stroke="currentColor" strokeWidth="1.1" strokeLinejoin="round" />
+    <path d="M3.5 6.5a15 15 0 0 0 9.1 4.2" stroke="white" strokeOpacity=".65" strokeWidth="1.1" strokeLinecap="round" />
+    <path d="M5 23c2.7 1.1 5.4 1.4 8.1.8" stroke="white" strokeOpacity=".4" strokeWidth="1" strokeLinecap="round" />
   </svg>
 );
 
 const IconCheck = ({ className }: { className?: string }) => (
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" className={className}>
-    <path d="M20 6 9 17l-5-5" />
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" className={className}>
+    <defs>
+      <linearGradient id="checkBody" x1="5" y1="4" x2="27" y2="28" gradientUnits="userSpaceOnUse">
+        <stop stopColor="currentColor" />
+        <stop offset="1" stopColor="currentColor" stopOpacity=".6" />
+      </linearGradient>
+      <linearGradient id="checkHighlight" x1="8" y1="5" x2="20" y2="23" gradientUnits="userSpaceOnUse">
+        <stop stopColor="white" stopOpacity=".7" />
+        <stop offset="1" stopColor="white" stopOpacity="0" />
+      </linearGradient>
+    </defs>
+    <circle cx="16" cy="17" r="12.5" fill="currentColor" opacity=".18" />
+    <circle cx="16" cy="15" r="12.5" fill="url(#checkBody)" stroke="currentColor" strokeWidth="1.2" />
+    <path d="M9 15.5 14 20l9-10" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" opacity=".3" transform="translate(0 1)" />
+    <path d="m9 15.5 5 4.5 9-10" stroke="url(#checkHighlight)" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+    <path d="m9 15.5 5 4.5 9-10" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
+
 
 
 const InjectedStyles = () => (
