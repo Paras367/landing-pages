@@ -37,6 +37,7 @@ export interface TestimonialItem {
   city: string;
   quote: string;
   favoriteChai: string;
+  image?: string;
 }
 
 export const HERO_IMAGES = {
